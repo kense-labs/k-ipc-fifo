@@ -10,5 +10,7 @@ fn main() {
     p.peer_alive = false;
     assert(ipc_fifo::write_msg(p, 16) == 2 && p.closed);
     assert(ipc_fifo::fifo_diagnostic(2) == "broken FIFO pipe: peer disconnected");
+    let e1 = ipc_fifo::create_fifo("", 384, true);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
