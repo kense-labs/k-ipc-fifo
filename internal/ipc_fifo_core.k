@@ -1,4 +1,4 @@
-namespace core;
+namespace ipc_fifo_core;
 
 import std;
 

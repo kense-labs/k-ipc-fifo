@@ -1,7 +1,7 @@
 namespace ipc_fifo;
 
 import std;
-import .internal.core;
+import .internal.ipc_fifo_core;
 
 struct FifoPipe {
     ok:         bool = false,
@@ -19,7 +19,7 @@ fn fifo_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn create_fifo(path: const u8[:], mode: i64, peer_alive: bool) -> FifoPipe {
-    if path.len == 0 || !core::mode_valid(mode) {
+    if path.len == 0 || !ipc_fifo_core::mode_valid(mode) {
         return FifoPipe { ok: false, rc: 1, .. };
     }
     return FifoPipe { ok: true, rc: 0, mode: mode, peer_alive: peer_alive, closed: false, next_seq: 1 };
